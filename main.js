@@ -571,6 +571,35 @@ function countUp(el, to, ms, fmt) {
   requestAnimationFrame(frame);
 }
 
+// intro terminal: types commands, then builds each project
+function typeTerminal(el) {
+  const L = [
+    { cmd: 'cd ~/hammam-abedalkadeer' },
+    { cmd: 'npm run portfolio' },
+    { out: '<span class="m">> building projects...</span>' },
+    { out: '<span class="g">✓</span> luqma        <span class="m">react · node · postgres</span>' },
+    { out: '<span class="g">✓</span> ezy-skills   <span class="m">socket.io · jwt</span>' },
+    { out: '<span class="g">✓</span> stylesync    <span class="m">express · multer</span>' },
+    { out: '<span class="g">✓</span> flavor-table <span class="m">rest api</span>' },
+    { out: '<span class="b">ready</span> Welcome to Hammam\'s portfolio' }
+  ];
+  let html = '', i = 0;
+  const caret = '<span class="caret"></span>';
+  const next = () => {
+    if (i >= L.length) { el.innerHTML = html + caret; return; }
+    const l = L[i++];
+    if (l.out) { html += l.out + '\n'; el.innerHTML = html + caret; setTimeout(next, 120); return; }
+    let k = 0;
+    const type = () => {
+      el.innerHTML = html + '<span class="p">$</span> ' + esc(l.cmd.slice(0, k)) + caret;
+      if (k++ < l.cmd.length) setTimeout(type, 22);
+      else { html += '<span class="p">$</span> ' + esc(l.cmd) + '\n'; setTimeout(next, 140); }
+    };
+    type();
+  };
+  next();
+}
+
 // intro: counter runs, the panel lifts, then the hero plays in
 const pre = $('.pre');
 let heroStart = 0;
@@ -579,10 +608,10 @@ if (root.classList.contains('no-intro') || reduce || !pre) {
   if (pre) pre.remove();
 } else {
   try { sessionStorage.setItem('intro', '1'); } catch (e) {}
-  countUp($('#pre-num'), 100, 1250, n => n);
-  heroStart = 1500;
+  typeTerminal($('#term'));
+  heroStart = 2500;
   setTimeout(() => root.classList.add('go'), heroStart);
-  setTimeout(() => pre.remove(), 2600);
+  setTimeout(() => pre.remove(), 3600);
 }
 
 // hero figures count up as they appear

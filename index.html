@@ -30,15 +30,17 @@
   try { seen = sessionStorage.getItem('intro') === '1'; } catch (e) {}
   if (reduce || seen) d.classList.add('no-intro');
   // safety nets in case the main script fails to load
-  setTimeout(function () { d.classList.add('go'); }, 2600);
-  setTimeout(function () { if (!d.classList.contains('mready')) d.classList.add('all-in'); }, 3200);
+  setTimeout(function () { d.classList.add('go'); }, 3600);
+  setTimeout(function () { if (!d.classList.contains('mready')) d.classList.add('all-in'); }, 4200);
 })();
 </script>
 </head>
 <body>
 <div class="pre" aria-hidden="true">
-  <div class="pre-top"><i>H</i><span id="pre-role">Portfolio</span></div>
-  <div class="pre-foot"><div class="pre-name" id="pre-name"><span class="ln">Hammam</span><span class="ln">Abedalkadeer</span></div><b class="pre-num" id="pre-num">0</b></div>
+  <div class="term">
+    <div class="term-bar"><i></i><i></i><i></i><span>hammam@dev: ~/portfolio</span></div>
+    <pre class="term-body" id="term"><span class="p">$</span> npm run portfolio</pre>
+  </div>
   <i class="pre-bar"></i>
 </div>
 <div class="cursor" id="cursor" aria-hidden="true"><i></i><span id="cur-label"></span></div>
