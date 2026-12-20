@@ -5,10 +5,10 @@
    ===================================================================== */
 const CONFIG = {
   email: 'hammamababetoh098@gmail.com',
-  phone: '+962 78 532 9757',   // shown as WhatsApp
+  phone: '',   // shown as WhatsApp
   linkedin: 'https://www.linkedin.com/in/hammam-abd-alkader/',
   github: 'https://github.com/HammamAlnababteh',
-  cv: 'assets/Hammam-Abedalkadeer-CV.pdf'   // replace this PDF to update your CV
+  cv: ''   // replace this PDF to update your CV
 };
 
 const IMG = 'assets/img/';
@@ -43,7 +43,7 @@ const T = {
     'exp.title': 'Experience and education', 'exp.view': 'View certificate', 'exp.now': 'Current role',
     'certs.title': 'Certificates', 'certs.sub': 'Select a certificate to view it full size.',
     'contact.title': "Let's talk",
-    'contact.p': 'Have a role or a project in mind? Email or WhatsApp is the fastest way to reach me.',
+    'contact.p': 'Have a role or a project in mind? Email or LinkedIn is the fastest way to reach me.',
     'c.linkedin': 'LinkedIn', 'c.linkedin.s': 'Send me a message',
     'c.email': 'Email', 'c.phone': 'WhatsApp', 'c.github': 'GitHub',
     'c.cv': 'Download CV', 'c.cv.s': 'PDF, one page',
@@ -78,7 +78,7 @@ const T = {
     'exp.title': 'الخبرات والتعليم', 'exp.view': 'عرض الشهادة', 'exp.now': 'عملي الحالي',
     'certs.title': 'الشهادات', 'certs.sub': 'اضغط على أي شهادة لعرضها بالحجم الكامل.',
     'contact.title': 'لنتحدث',
-    'contact.p': 'عندك فرصة عمل أو مشروع؟ أسرع طريقة للتواصل معي عبر البريد الإلكتروني أو واتساب.',
+    'contact.p': 'عندك فرصة عمل أو مشروع؟ أسرع طريقة للتواصل معي عبر البريد الإلكتروني أو لينكد إن.',
     'c.linkedin': 'LinkedIn', 'c.linkedin.s': 'أرسل لي رسالة',
     'c.email': 'البريد الإلكتروني', 'c.phone': 'واتساب', 'c.github': 'GitHub',
     'c.cv': 'تحميل السيرة الذاتية', 'c.cv.s': 'ملف PDF من صفحة واحدة',
