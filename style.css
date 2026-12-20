@@ -48,25 +48,31 @@ section{padding-block:clamp(72px,9vw,132px)}
 .skip{position:absolute;inset-inline-start:-9999px;top:12px;z-index:120;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px}
 .skip:focus{inset-inline-start:12px}
 
-/* ---------- Preloader: typing terminal ---------- */
-.pre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:var(--gut);background:radial-gradient(ellipse 60% 50% at 50% 40%,rgba(59,130,246,.22),transparent 70%),#070b16;color:#fff;animation:preUp 1s 2.35s var(--ease2) forwards;pointer-events:none}
-.pre::after{content:'';position:absolute;left:-10%;right:-10%;top:calc(100% - 1px);height:16vh;background:#070b16;border-radius:0 0 50% 50%}
+/* ---------- Preloader: <Hammam /> decodes, then the doors open ---------- */
+.pre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:var(--gut);color:#fff;pointer-events:none;direction:ltr;overflow:hidden;animation:fadeOut .01s 3.4s forwards}
 .no-intro .pre{display:none}
-.term{width:min(620px,100%);border-radius:14px;overflow:hidden;background:rgba(15,23,42,.92);border:1px solid var(--line2);box-shadow:0 40px 100px -30px rgba(37,99,235,.55),0 0 0 1px rgba(96,165,250,.08);direction:ltr;animation:termIn .6s var(--ease) both,preOut .45s 2.2s var(--ease) forwards}
-.term-bar{display:flex;align-items:center;gap:7px;height:38px;padding-inline:14px;background:#111a2e;border-bottom:1px solid var(--line)}
-.term-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
-.term-bar i:nth-child(2){background:#febc2e}
-.term-bar i:nth-child(3){background:#28c840}
-.term-bar span{margin-inline:auto;padding-inline-end:40px;font:500 13px ui-monospace,Consolas,monospace;color:var(--mut)}
-.term-body{margin:0;min-height:236px;padding:18px 20px;font:14px/1.75 ui-monospace,'Cascadia Code',Consolas,monospace;color:#e2e8f0;white-space:pre-wrap;text-align:left}
-.term-body .p{color:var(--sky)}
-.term-body .g{color:#4ade80}
-.term-body .m{color:var(--mut)}
-.term-body .b{display:inline-block;padding:0 8px;margin-right:6px;border-radius:4px;background:var(--blue);color:#fff;font-weight:600}
-.caret{display:inline-block;width:8px;height:1.1em;vertical-align:text-bottom;background:var(--sky);animation:blink 1s steps(1) infinite}
-.pre-bar{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--grad);transform-origin:left;animation:load 2.2s .05s linear both}
-@keyframes termIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
-@media (max-width:560px){.term-body{font-size:12px;min-height:210px;padding:14px}}
+.door{position:absolute;top:0;bottom:0;width:50.5%;background:radial-gradient(ellipse 80% 60% at 100% 45%,rgba(59,130,246,.2),transparent 70%),#070b16;animation:doorL 1s 2.35s var(--ease2) forwards}
+.door.l{left:0}
+.door.r{right:0;background:radial-gradient(ellipse 80% 60% at 0% 45%,rgba(59,130,246,.2),transparent 70%),#070b16;animation-name:doorR}
+.pre-c{position:relative;display:grid;justify-items:center;gap:22px;text-align:center}
+.tag{display:flex;align-items:center;gap:.12em;font:700 clamp(48px,10vw,128px)/1 'Inter Tight',sans-serif;letter-spacing:-.03em}
+.tag b{color:var(--sky);font-weight:600;text-shadow:0 0 40px rgba(96,165,250,.6)}
+.lt{animation:pushL .9s 2.3s var(--ease2) forwards}
+.gt{animation:pushR .9s 2.3s var(--ease2) forwards}
+#scr{display:inline-block;min-width:5.2ch;animation:fadeOut .35s 2.3s forwards}
+.cl{min-height:1.6em;font:clamp(12px,1.4vw,16px)/1.6 ui-monospace,'Cascadia Code',Consolas,monospace;color:#e2e8f0;animation:fadeOut .35s 2.25s forwards}
+.cl i{font-style:normal}.cl .kw{color:#c4b5fd}.cl .fn{color:var(--sky)}.cl .st{color:#86efac}
+.stack{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;animation:fadeOut .35s 2.25s forwards}
+.stack span{padding:4px 12px;border-radius:999px;border:1px solid rgba(96,165,250,.3);background:rgba(59,130,246,.1);color:#bfdbfe;font:500 13px ui-monospace,Consolas,monospace;opacity:0;animation:chipIn .5s var(--ease) forwards}
+.stack span:nth-child(1){animation-delay:1.45s}.stack span:nth-child(2){animation-delay:1.6s}.stack span:nth-child(3){animation-delay:1.75s}.stack span:nth-child(4){animation-delay:1.9s}
+.caret{display:inline-block;width:.55em;height:1.1em;vertical-align:text-bottom;margin-left:2px;background:var(--sky);animation:blink 1s steps(1) infinite}
+.pre-bar{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--grad);transform-origin:left;animation:load 2.2s .05s linear both,fadeOut .3s 2.3s forwards}
+@keyframes doorL{to{transform:translateX(-101%)}}
+@keyframes doorR{to{transform:translateX(101%)}}
+@keyframes pushL{to{transform:translateX(-55vw);opacity:0}}
+@keyframes pushR{to{transform:translateX(55vw);opacity:0}}
+@keyframes chipIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fadeOut{to{opacity:0}}
 
 /* ---------- Cursor (fine pointers only) ---------- */
 .cursor{position:fixed;left:0;top:0;z-index:95;width:0;height:0;pointer-events:none;display:none}
