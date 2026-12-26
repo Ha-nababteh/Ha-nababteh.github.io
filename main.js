@@ -4,7 +4,7 @@
    Leave a field empty ('') to hide it from the contact section.
    ===================================================================== */
 const CONFIG = {
-  email: 'hammamababetoh098@gmail.com',
+  email: 'hammamnababteh098@gmail.com',
   phone: '',   // shown as WhatsApp
   linkedin: 'https://www.linkedin.com/in/hammam-abd-alkader/',
   github: 'https://github.com/HammamAlnababteh',
