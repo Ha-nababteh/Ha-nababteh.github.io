@@ -26,7 +26,7 @@ const T = {
     'hero.lead': 'I build production web applications with React, TypeScript, Node.js and PostgreSQL: the app your customers use, the dashboard your team runs, and the API that connects them.',
     'hero.cta1': 'See my work', 'hero.cta2': 'Get in touch', 'hero.cv': 'Download CV',
     'f1.n': '1+ yr', 'f1.l': 'of industry experience, from internships to production',
-    'f2.n': '4', 'f2.l': 'projects below, each with a recorded demo',
+    'f2.n': '5', 'f2.l': 'projects below, each with a recorded demo',
     'f3.n': 'B.Sc.', 'f3.l': 'Computer Science (AI), Al al-Bayt University',
     'hero.cap': 'Luqma: QR ordering and restaurant management',
     'work.title': 'Selected work',
@@ -61,7 +61,7 @@ const T = {
     'hero.lead': 'أبني تطبيقات ويب تعمل في بيئة الإنتاج باستخدام React وTypeScript وNode.js وPostgreSQL: التطبيق الذي يستخدمه عملاؤك، ولوحة التحكم التي يديرها فريقك، والـ API الذي يربط بينهما.',
     'hero.cta1': 'شاهد أعمالي', 'hero.cta2': 'تواصل معي', 'hero.cv': 'تحميل السيرة الذاتية',
     'f1.n': '1+', 'f1.l': 'سنة خبرة عملية، من التدريب إلى بيئة الإنتاج',
-    'f2.n': '4', 'f2.l': 'مشاريع معروضة بالأسفل، لكل منها فيديو',
+    'f2.n': '5', 'f2.l': 'مشاريع معروضة بالأسفل، لكل منها فيديو',
     'f3.n': '2025', 'f3.l': 'بكالوريوس علم الحاسوب – ذكاء اصطناعي، جامعة آل البيت',
     'hero.cap': 'لقمة: نظام طلبات QR وإدارة المطاعم',
     'work.title': 'أعمال مختارة',
@@ -90,6 +90,50 @@ const T = {
 
 /* ---------- Projects ---------- */
 const PROJECTS = [
+  {
+    id: 'support-system', year: '2026', bar: 'support-system / supervisor',
+    video: 'support-system.mp4', poster: 'support-poster.jpg', dur: '1:52',
+    title: { en: 'Multi-Agent Customer Support', ar: 'دعم عملاء متعدد الوكلاء' },
+    kind: { en: 'AI agents · Online store support', ar: 'وكلاء ذكاء اصطناعي · دعم متجر إلكتروني' },
+    role: {
+      en: 'Extended from an open-source project. I added the review desk, customer accounts, Arabic support and automated tests.',
+      ar: 'مبني على مشروع مفتوح المصدر. أضفت مكتب المراجعة وحسابات العملاء ودعم العربية والاختبارات الآلية.'
+    },
+    summary: {
+      en: "An AI support assistant for an online store, running on sample data. Customers ask about their orders and the store's policies in English or Arabic, and specialised agents look up the answer. The AI never approves a refund: that decision always goes to a person.",
+      ar: 'مساعد دعم ذكي لمتجر إلكتروني، يعمل على بيانات تجريبية. يسأل العميل عن طلباته وسياسات المتجر بالعربية أو الإنجليزية، ويبحث وكلاء متخصصون عن الإجابة. لا يوافق الذكاء الاصطناعي على أي استرداد، فالقرار دائماً لإنسان.'
+    },
+    features: {
+      en: [
+        'Five agents built with LangGraph: supervisor, order, policy, approval and answer',
+        'Uses the conversation to tell a question about cancelling from a request to cancel',
+        'Policy answers found by meaning, using RAG with Titan embeddings and Pinecone',
+        'Refund requests pause until a reviewer decides, then the same conversation continues',
+        'Review desk showing the policy advice and each agent step behind a request',
+        'Safety check before any agent runs, using fixed rules and NeMo Guardrails',
+        'Customers see only their own orders, enforced in the database query'
+      ],
+      ar: [
+        'خمسة وكلاء مبنيون بـ LangGraph: المشرف والطلبات والسياسات والموافقة والرد',
+        'يميّز من سياق المحادثة بين السؤال عن الإلغاء وطلب الإلغاء نفسه',
+        'إجابات السياسات بالبحث حسب المعنى (RAG) باستخدام Titan وPinecone',
+        'يتوقف طلب الاسترداد حتى يقرر المراجع، ثم تكمل المحادثة نفسها',
+        'مكتب مراجعة يعرض توصية السياسة وكل خطوة نفذها الوكلاء',
+        'فحص أمان قبل تشغيل أي وكيل، بقواعد ثابتة وNeMo Guardrails',
+        'يرى كل عميل طلباته فقط، والتحقق يتم في استعلام قاعدة البيانات'
+      ]
+    },
+    tags: ['Python', 'FastAPI', 'LangGraph', 'AWS Bedrock', 'Pinecone', 'PostgreSQL', 'NeMo Guardrails', 'JavaScript', 'Docker'],
+    repo: 'https://github.com/Ha-nababteh/Enterprise-Multi-Agent-Customer-Support-System',
+    gallery: [
+      { src: 'support-review.jpg', cap: { en: 'Review desk: a refund waiting for a decision', ar: 'مكتب المراجعة: طلب استرداد ينتظر القرار' } },
+      { src: 'support-chat.jpg', cap: { en: 'Customer chat in Arabic', ar: 'محادثة العميل بالعربية' } },
+      { src: 'support-poster.jpg', cap: { en: 'Supervisor: a policy question, not a cancellation', ar: 'المشرف: سؤال عن السياسة وليس طلب إلغاء' } },
+      { src: 'support-policy.jpg', cap: { en: 'Policy agent: searching by meaning', ar: 'وكيل السياسات: البحث حسب المعنى' } },
+      { src: 'support-guardrails.jpg', cap: { en: 'Guardrails: an unsafe message is refused', ar: 'فحص الأمان: رفض رسالة غير آمنة' } },
+      { src: 'support-flow.jpg', cap: { en: 'How the agents connect', ar: 'كيف يرتبط الوكلاء ببعضهم' } }
+    ]
+  },
   {
     id: 'luqma', year: '2026', tall: true,
     video: 'luqma.mp4', poster: 'luqma-03.jpg', dur: '1:02',
